@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Fancy Diary 🌸</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #54384c;
+}
+main { max-width: 650px; margin: auto; }
+h1 { text-align: center; color: #b34f83; }
+.card {
+  background: white;
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #e8cbd9;
+}
+input, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #e5c3d4;
+  border-radius: 10px;
+  font-size: 16px;
+}
+textarea { min-height: 150px; }
+button {
+  background: #c66b98;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>🌸 My Fancy Diary 🌸</h1>
+  <div class="card">
+    <label>Date</label>
+    <input type="date" id="date">
+    <label>Today's Title</label>
+    <input id="title" placeholder="My special day...">
+    <label>My Mood</label>
+    <input id="mood" placeholder="Happy, calm, excited...">
+    <label>My Story</label>
+    <textarea id="story" placeholder="Dear Diary..."></textarea>
+  </div>
+  <div class="card">
+    <h3>✨ Today's Tasks</h3>
+    <input id="task" placeholder="Write a task">
+    <button onclick="addTask()">Add Task</button>
+    <div id="tasks"></div>
+  </div>
+  <button onclick="saveDiary()">💗 Save Diary</button>
+  <p id="status"></p>
+</main>
+<script>
+let tasks = [];
+document.getElementById('date').value =
+  new Date().toISOString().slice(0,10);
+
+function addTask() {
+  const input = document.getElementById('task');
+  if (!input.value.trim()) return;
+  tasks.push({text: input.value.trim(), done: false});
+  input.value = '';
+  renderTasks();
+}
+
+function renderTasks() {
+  const area = document.getElementById('tasks');
+  area.innerHTML = '';
+  tasks.forEach((task, i) => {
+    const row = document.createElement('div');
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = task.done;
+    check.style.width = 'auto';
+    check.onchange = () => tasks[i].done = check.checked;
+    const label = document.createElement('span');
+    label.textContent = task.text;
+    row.append(check, label);
+    area.append(row);
+  });
+}
+
+function saveDiary() {
+  const data = {
+    date: document.getElementById('date').value,
+    title: document.getElementById('title').value,
+    mood: document.getElementById('mood').value,
+    story: document.getElementById('story').value,
+    tasks
+  };
+  localStorage.setItem('diary-' + data.date, JSON.stringify(data));
+  document.getElementById('status').textContent = 'Saved successfully! 💗';
+}
+</script>
+</body>
+</html>
